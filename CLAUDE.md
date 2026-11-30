@@ -170,7 +170,7 @@ there's nothing to do), or say how it could be, with a rough cost and saving.
   - The app pushes each capture to `server.js` (`PUT /api/capture/<file>`, notes before the photo), which keeps one
     already there or in `.removed` and moves "As read" ones to `unlabeled/`. The phone deletes each file once the
     server has it, so Documents holds only what hasn't gone; that's retried on the next capture, launch or return to
-    the app (`Sync.swift`). The Mac is `box.localdomain`, which also resolves over the phone's VPN, and the server
+    the app (`Sync.swift`). The Mac is `box.home.arpa`, which also resolves over the phone's VPN, and the server
     listens on the local network for it. `make captures` still copies by cable.
   - `words` flags captures with readable words, a line of three or more, into `Captures/review.txt` for a look
     before `make upload`; `make watch` runs it. Vision's text recognition, so tile numerals and key legends don't

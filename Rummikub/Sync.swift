@@ -4,7 +4,7 @@ import Foundation
 /// what's left in Documents is what hasn't gone yet. That waits for the next capture, launch or return to the app.
 enum Sync {
   /// Resolves at home and over the phone's VPN.
-  static let labeler = URL(string: "http://box.localdomain:8765/api/capture/")!
+  static let labeler = URL(string: "http://box.home.arpa:8765/api/capture/")!
   private static var pushing = false
 
   /// Sends every capture file, photos last, so the labeler has a capture's notes when its photo arrives. Stops at the

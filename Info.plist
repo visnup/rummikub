@@ -8,7 +8,7 @@
 		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
-			<key>localdomain</key>
+			<key>home.arpa</key>
 			<dict>
 				<key>NSIncludesSubdomains</key>
 				<true/>

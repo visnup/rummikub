@@ -87,7 +87,6 @@ function nav() {
     th.textContent = name + (sortBy?.[0] === i ? (sortBy[1] > 0 ? " ▴" : " ▾") : "");
     th.title = `${title}; click to sort`;
     if (i) th.className = "n";
-    th.style.cursor = "pointer";
     // Fewest first, then most, then the set's order.
     th.onclick = () => { sortBy = sortBy?.[0] !== i ? [i, 1] : sortBy[1] > 0 ? [i, -1] : null; nav(); };
     return th;

@@ -43,8 +43,6 @@ import UniformTypeIdentifiers
   var confidences = [Float]()
   /// Loaded off the main thread, since a cold launch takes seconds to load them. Frames before then are skipped.
   private var models: Models?
-  private var finder: Finder? { models?.finder }
-  private var values: Classifier? { models?.values }
 
   var loading: Bool { models == nil }
   /// When the models started loading, and how long they took last launch, for the progress shown meanwhile.
@@ -133,7 +131,7 @@ import UniformTypeIdentifiers
     if ar.tracking.contains("initializing"), !world.places.isEmpty { world = World() }
     // Every read goes to the world table, once ARKit has found one, which says what's on the rack by place.
     let pose = ar.pose.plane == nil ? nil : ar.pose
-    let finder = finder, classifier = values, image = ar.image
+    let finder = models?.finder, classifier = models?.values, image = ar.image
     // The finder's boxes read by Values.
     let (found, boxes, confidences, findTime, time) = await Task.detached {
       if let read { return (read, Optional(read.map(\.frame)), [Float](), Duration.zero, Duration.zero) }

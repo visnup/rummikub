@@ -69,7 +69,7 @@ class Values(torch.nn.Module):
     """Normalizes, as Core ML gets pixels in 0…1, and returns the tile, numeral, orientation, and table-or-rack
     logits."""
 
-    def __init__(self, weights=None):
+    def __init__(self, weights):
         super().__init__()
         self.net = torchvision.models.mobilenet_v3_large(weights=weights)
         self.net.classifier = torch.nn.Sequential(

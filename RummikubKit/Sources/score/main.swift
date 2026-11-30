@@ -133,8 +133,7 @@
         if rack.contains(i) { rackKept += 1 } else { tableKept += 1 }
       }
     }
-    if let classifier {
-      let classified = reads!
+    if let classifier, let classified = reads {
       // READS=1 prints each confirmed tile's reading, for a breakdown of what's misread.
       if environment["READS"] != nil {
         let all = Recognizer.turned(try classifier.tiles(in: image, boxes: boxes, least: 0))

@@ -57,7 +57,7 @@ model = DFineForObjectDetection.from_pretrained(captures / ".finder").to(device)
 
 
 @torch.no_grad()
-def detect(image, least=0.6):
+def detect(image):
     """As `Finder` does: the whole photo and squares its short side overlapping by about half, each at 640 px; a box
     cut by a square's edge left to the square it's whole in, and one overlapping a likelier box by over .3 (IoU)
     dropped."""
@@ -81,7 +81,7 @@ def detect(image, least=0.6):
                 (box[0] < x + 2 and x > 0) or (box[0] + box[2] > x + rw - 2 and x + rw < w)
                 or (box[1] < y + 2 and y > 0) or (box[1] + box[3] > y + rh - 2 and y + rh < h)
             )
-            if score > least and not cut:
+            if score > 0.6 and not cut:
                 found.append((box, score))
     kept = []
     for f in sorted(found, key=lambda f: -f[1]):

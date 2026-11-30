@@ -18,7 +18,7 @@ there's nothing to do), or say how it could be, with a rough cost and saving.
   - `Tile.swift`: tiles, and `Counts`, a `SIMD64<UInt8>` of how many of each tile, indexed by value then color so
     lower values come first.
   - `Meld.swift`: `isMeld`, and `Template.all`, every distinct valid meld as counts.
-  - `Solver.swift`: `solve(table:rack:)` returns the plays worth considering, each with its final melds and steps.
+  - `Solver.swift`: `solve(table:rack:opened:)` returns the plays worth considering, each with its final melds and steps.
   - `LP.swift`: the linear and integer program solver behind it.
   - `Recognizer.swift`: `Detection`, a tile read in a box, and `melds`, which groups tiles side by side into melds.
     `Valid.swift` adds the orientation vote and the valid-meld pass.
@@ -30,7 +30,7 @@ there's nothing to do), or say how it could be, with a rough cost and saving.
     and .5's 1308 with 37. On the Simulator the model must run on the CPU, or Vision can't create an inference
     context. With crops half the short side, 19 regions, it took 290–500 ms a frame on the phone (2026-11-09).
     Tiles under 30 px on their short side in a 1920 px frame (`Finder.smallest`) are out of scope for `score` and
-    `check`: the far end of a table, which a table panned with ARKit won't need. The app doesn't apply it. Of 1054
+    `check`: the far end of a table, which a table panned with ARKit won't need. The app keeps such boxes. `World` uses it only to say which places the finder should have seen. Of 1054
     held-out tiles 960 are in scope.
     There the 4 regions found 932 with 14 extras, the 19 found 937 with 16, and the whole image alone 908 with 12.
     The app sets `enough` to 80: when every box the whole image finds is 80 px or more, it skips the squares. On
@@ -230,7 +230,7 @@ there's nothing to do), or say how it could be, with a rough cost and saving.
     Finish on a play's last step takes its melds as the table (`Play.finished`, in the slots the steps put them) and
     re-solves, with no rescan. Models load off the main thread, in parallel, about 7 s on a cold launch; frames wait for them, and the
     top pill shows progress against the last launch's load time.
-    Once the part in view is locked, frames are read a second apart.
+    Once both parts are locked, frames are read a second apart.
   - A finger lifted off the camera, in Capture (pressing hides everything drawn over it, to check the framing) or
     the Solver while scanning, or a second tap on the Capture tab, starts a recording, and the same again stops and
     sends it, with a haptic either way; one started while the Solver scans also stops once the Board comes back, and one started in Capture on switching

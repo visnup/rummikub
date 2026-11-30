@@ -6,7 +6,7 @@ import simd
 /// there, and one standing on a rack its foot, which held still to 2–9 mm as the camera moved. So two of the same
 /// tile are told apart by place, a pan builds a table bigger than any frame, and each tile is voted on by itself.
 public struct World: Sendable {
-  public struct Place: Sendable, Identifiable {
+  public struct Place: Sendable {
     public let id: Int
     /// In world coordinates, the mean over its sightings.
     public var point: SIMD3<Float>
